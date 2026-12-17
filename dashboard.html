@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代码演化观察 · Python 开源项目</title>
+<style>
+:root{--ink:#122e39;--sub:#536c77;--edge:#dce5e5;--teal:#007c72;--paper:#f3f6f6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1250px;margin:auto;padding:0 4%}
+header{color:white;background:#12333e}
+header>div,.row,nav,.choice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{padding-block:18px}
+header strong{font-size:18px;letter-spacing:1px}
+header span{font-size:12px;color:#afd7d2;letter-spacing:1px}
+i{color:#71e1c2;font:700 22px monospace;margin-right:10px}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-.6px}h2{font-size:17px}
+p,small,.sub{color:var(--sub);font-size:13px}
+a{color:#056b68;text-decoration:none}a:hover{text-decoration:underline}
+.intro{margin:25px 0 20px}
+button,select,input{background:white;border:1px solid #c9d9db;padding:9px 12px;border-radius:7px;font:inherit;color:inherit;cursor:pointer}
+input{cursor:text;max-width:100%}
+button:hover{background:#edf6f5}button.active{background:var(--teal);color:white;border-color:var(--teal)}
+nav{gap:5px;justify-content:flex-start}nav button{padding:8px 16px;font-weight:600}
+section,.stats{margin:14px 0;background:white;border:1px solid var(--edge);padding:22px;border-radius:12px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.stats div{padding-left:20px;border-left:1px solid var(--edge)}
+.stats div:first-child{padding:0;border:none}
+.stats b{font-size:29px;display:block;line-height:1.4}
+.stats em{font-size:12px;font-style:normal;color:var(--teal)}
+.split{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(290px,1fr);gap:14px}
+.split section{margin:0}
+svg{display:block;width:100%;overflow:visible;margin:12px auto}
+svg text{font:12px "Segoe UI","Microsoft YaHei";fill:var(--sub)}
+svg circle{cursor:pointer}svg circle:hover{stroke:#a2e2d7;stroke-width:5}
+.bar{display:grid;align-items:center;grid-template-columns:6em 1fr 2em;gap:12px;margin:15px 0}
+.bar b{text-align:right}
+.track{background:#edf2f2;height:9px;border-radius:3px;overflow:hidden}
+.track div{background:#16877f;height:100%}
+.scroll{overflow:auto;max-height:460px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+td,th{text-align:right;padding:9px 12px;border-bottom:1px solid #e5eded}
+th{position:sticky;top:0;background:#f1f6f6;color:#46616e;font-weight:500}
+td:first-child,th:first-child{text-align:left}tr:hover{background:#f3fbf9}
+code{font-size:13px}details{margin-top:10px}summary{cursor:pointer;color:#006a64}
+footer{margin:24px 0 42px;color:var(--sub)}
+#trend{min-width:515px} .plot{overflow:auto}
+@media(max-width:850px){.split{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.stats div{padding:0;border:none}header span{display:none}section,.stats{padding:15px}h1{font-size:25px}nav button{padding:6px 10px}.stats b{font-size:24px}}
+@media print{body{background:white}button,select,input{display:none}.scroll{max-height:none;overflow:visible}section{break-inside:avoid}.stats{grid-template-columns:repeat(5,1fr)}}
+</style>
+<header><div><strong><i>⑂</i>代码演化观察</strong><span id="scope"></span></div></header>
+<main>
+<div class="row intro"><div><h1 id="name"></h1><p id="desc"></p></div>
+<div class="choice"><nav id="projects"></nav><select aria-label="样本版本" id="version"></select></div></div>
+<div class="stats" id="stats"></div>
+<div class="split">
+<section><div class="row"><h2>版本演化</h2><select id="metric" aria-label="趋势指标"></select></div>
+<div class="plot"><div id="trend"></div></div><p id="hint"></p></section>
+<section><h2>规则命中分布</h2><div id="bars"></div><p>一次命中对应一个待复核特征。同一函数可触发多条规则。</p></section>
+</div>
+<section><div class="row"><h2 id="count">源码定位</h2><div class="choice"><select id="rule" aria-label="检测规则"></select><input type="search" id="search" placeholder="搜索文件、函数或类" aria-label="搜索文件、函数或类"></div></div>
+<div class="scroll" id="issues"></div><p>点击位置跳转至对应提交的 GitHub 源文件。仅此操作需要联网。</p></section>
+<section><div class="row"><h2>仓库活动</h2><p>截至所选提交的 365 天 · 排除合并提交</p></div><div id="activity"></div>
+<div class="split"><div class="plot"><div id="months"></div></div><div id="contributors"></div></div>
+</section>
+<section><h2>文件修改频率与平均复杂度</h2><p id="corr"></p>
+<div class="split"><div id="scatter"></div><div class="scroll" id="files"></div></div></section>
+<section><h2>跨项目对比</h2><p>每个项目取样本中时间最晚的版本，时间窗口并不完全一致。</p><div class="scroll" id="compare"></div></section>
+<section><h2>各版本明细</h2><div class="scroll" id="versions"></div>
+<details><summary>查看统计口径</summary>
+<p>日期按标签对应提交的 UTC 时间计算。仅统计核心包下的 Python 文件，物理行包含注释、文档与空行。函数含同步、异步、方法及嵌套定义。复杂度为每函数从 1 起计的 AST 分支近似值。密度为每千物理行规则命中次数，不能直接推断缺陷率。</p>
+<p>仓库提交按提交时间筛选，贡献者按作者名汇总。文件指标限核心包，排除纯重命名。首尾月份可能不完整。相关系数按有函数的文件计算，不代表因果。详见随附 README。</p></details></section>
+<footer>开源软件基础课程研究 · Python AST × Git · 离线快照</footer>
+</main>
+<script>
+const {data,limits,labels}=/*RESULTS*/;
+const $=id=>document.getElementById(id), put=(id,s)=>$(id).innerHTML=s;
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{maximumFractionDigits:d});
+const options=o=>Object.entries(o).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
+const table=(headers,rows)=>'<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const names=Object.keys(data);
+const metrics={density:'每千行命中数',cc:'平均复杂度',loc:'物理行数',functions:'函数数量',length:'平均函数长度',classes:'类数量',issues:'命中总数',commits:'近一年提交数',authors:'近一年作者数',rho:'Spearman ρ'};
+let project,versions,current;
+put('scope',names.length+' 个项目　/　'+Object.values(data).reduce((a,g)=>a+g.versions.length,0)+' 个版本　/　'+Object.keys(labels).length+' 条规则');
+put('metric',options(metrics));put('rule',options({'':'全部规则',...labels}));
+function bars(entries){
+  const max=Math.max(1,...entries.map(e=>e[1]));
+  return entries.map(([k,v])=>'<div class="bar"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(k)+'">'+esc(k)+'</span><div class="track"><div style="width:'+100*v/max+'%"></div></div><b>'+v+'</b></div>').join('');
+}
+function chart(series,idx,isMonth=false){
+  const width=660,h=230,left=54,right=620,top=24,base=190;
+  const nums=series.map(s=>s[1]).filter(v=>v!=null);
+  if(!nums.length)return '<p>无有效数据</p>';
+  let lo=isMonth?0:Math.min(...nums),hi=Math.max(...nums),gap=(hi-lo)||1;
+  lo=isMonth?0:Math.max(lo<0?-Infinity:0,lo-gap*.18);hi+=gap*.18;
+  const x=i=>left+(right-left)*i/Math.max(1,series.length-1), y=v=>base-(v-lo)*(base-top)/(hi-lo);
+  let s='<svg viewBox="0 0 660 230">';
+  for(let i=0;i<=4;i++){
+    const v=lo+(hi-lo)*i/4;
+    s+='<path stroke="#dde7e7" d="M54 '+y(v)+'H620"/><text text-anchor="end" x="46" y="'+(y(v)+4)+'">'+fmt(v,3)+'</text>';
+  }
+  if(!isMonth && nums.length===series.length) {
+    const pts=series.map((p,i)=>x(i)+','+y(p[1])).join(' ');
+    s+='<polygon points="54,190 '+pts+' '+x(series.length-1)+',190" fill="#e5f5f1" opacity=".8"/><polyline fill="none" stroke="#007c72" stroke-width="2.8" points="'+pts+'"/>';
+  }
+  series.forEach(([k,v],i)=>{
+    const title='<title>'+esc(k)+' · '+fmt(v,4)+'</title>';
+    if(v!=null)s+=isMonth?'<rect rx="3" x="'+(x(i)-13)+'" width="26" y="'+y(v)+'" height="'+(base-y(v))+'" fill="#23877e">'+title+'</rect>':'<circle data-i="'+i+'" cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===idx?7:4.5)+'" fill="'+(i===idx?'#d05a29':'#007c72')+'" stroke="white" stroke-width="2">'+title+'</circle>';
+    if(i%Math.max(1,Math.ceil(series.length/10))===0)s+='<text text-anchor="middle" x="'+x(i)+'" y="213">'+esc(k)+'</text>';
+  });
+  return s+'</svg>';
+}
+function scatter(files){
+  const rows=files.filter(f=>f.cc!=null),xmax=Math.max(1,...rows.map(f=>f.changes)),ymax=Math.max(1,...rows.map(f=>f.cc));
+  let s='<svg viewBox="0 0 540 225"><text x="6" y="14">平均复杂度</text>';
+  for(let j=0;j<=4;j++)s+='<path stroke="#dce5e5" d="M48 '+(184-37*j)+'H506"/><text x="40" y="'+(188-37*j)+'" text-anchor="end">'+fmt(ymax*j/4)+'</text><text x="'+(48+114.5*j)+'" y="201" text-anchor="middle">'+fmt(xmax*j/4)+'</text>';
+  for(const f of rows)s+='<circle r="6" cx="'+(48+458*f.changes/xmax)+'" cy="'+(184-148*f.cc/ymax)+'" fill="#007c72" opacity=".7"><title>'+esc(f.path)+' · '+f.changes+' 次 / '+fmt(f.cc)+'</title></circle>';
+  return s+'<text x="275" y="221" text-anchor="middle">近一年文件修改次数</text></svg>';
+}
+function showIssues(){
+  const r=$('rule').value,q=$('search').value.toLowerCase().trim();
+  const matches=current.issues.filter(f=>(!r||r===f.rule)&&(f.path+' '+f.name).toLowerCase().includes(q));
+  put('count','源码定位 · '+matches.length+' 项');
+  put('issues',matches.length?table(['文件与行号 ↗','函数或类','规则','实测值','阈值'],matches.map(f=>{
+    const url='https://github.com/'+data[project].repo+'/blob/'+current.summary.sha+'/'+f.path.split('/').map(encodeURIComponent).join('/')+'#L'+f.line;
+    return ['<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(f.path)+':'+f.line+'</a>','<code>'+esc(f.name)+'</code>',labels[f.rule],f.value,'&gt; '+limits[f.rule]];
+  })):'<p>没有符合筛选条件的结果。</p>');
+}
+function trend(){
+  const m=$('metric').value,i=versions.indexOf(current);
+  put('trend',chart(versions.map(v=>[v.summary.tag,v.summary[m]]),i));
+  put('hint',esc(current.summary.tag)+' · '+metrics[m]+' <b>'+fmt(current.summary[m],4)+'</b>　橙点为所选版本，点击圆点可切换。横轴按版本等距排列。');
+}
+function show(){
+  current=versions[Number($('version').value)];
+  const s=current.summary,a=versions[0].summary;
+  $('name').textContent=project+'  /  '+s.tag;
+  $('desc').textContent=s.date+'  ·  '+s.sha.slice(0,10)+'  ·  '+s.files+' 个文件，'+s.classes+' 个类';
+  put('stats',['loc','functions','cc','issues','density'].map(k=>{
+    const diff=s[k]-a[k];
+    return '<div><small>'+metrics[k]+'</small><b>'+fmt(s[k],3)+'</b><em>'+(s[k]==null||a[k]==null?'无可比值':'较首版 '+(diff>0?'+':'')+fmt(diff,3))+'</em></div>';
+  }).join(''));
+  trend();
+  put('bars',bars(Object.entries(labels).map(([key,v])=>[v,current.issues.filter(f=>f.rule===key).length]).sort((a,b)=>b[1]-a[1])));
+  showIssues();
+  put('activity','<p>全仓库 '+s.commits+' 次提交，'+s.authors+' 个作者名　·　核心包新增 '+fmt(s.added)+' 行，删除 '+fmt(s.deleted)+' 行</p>');
+  put('months',chart(Object.entries(current.months),-1,true));
+  put('contributors','<p>提交次数前五</p>'+bars(current.top));
+  put('corr','Spearman ρ = '+fmt(s.rho,4)+'　·　有效文件数 '+s.n+'　·　悬停查看文件详情');
+  put('scatter',scatter(current.files));
+  put('files',table(['文件','修改次数','平均复杂度'],[...current.files].sort((a,b)=>b.changes-a.changes).map(f=>[esc(f.path.split('/').pop()),f.changes,fmt(f.cc)])));
+  const heads=['版本','日期','行数','函数','平均复杂度','命中','每千行命中','近一年提交','ρ'];
+  const row=t=>[esc(t.tag),t.date,fmt(t.loc),t.functions,fmt(t.cc,3),t.issues,fmt(t.density,3),t.commits,fmt(t.rho,4)];
+  put('compare',table(['项目',...heads],names.map(n=>[esc(n),...row(data[n].versions.at(-1).summary)])));
+  put('versions',table(heads,versions.map(v=>row(v.summary))));
+}
+function select(name){
+  project=name;versions=data[name].versions;
+  put('projects',names.map((n,i)=>'<button data-p="'+i+'" class="'+(name===n?'active':'')+'">'+esc(n)+'</button>').join(''));
+  put('version',options(versions.map(v=>v.summary.tag)));
+  $('version').value=versions.length-1;
+  $('rule').value='';$('search').value='';show();
+}
+$('projects').onclick=e=>{if(e.target.dataset.p!=null)select(names[e.target.dataset.p])};
+$('trend').onclick=e=>{if(e.target.dataset.i!=null){$('version').value=e.target.dataset.i;show()}};
+$('version').onchange=show;$('metric').onchange=trend;$('search').oninput=showIssues;$('rule').onchange=showIssues;
+select(names[0]);
+</script></html>
