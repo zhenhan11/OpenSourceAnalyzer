@@ -138,7 +138,7 @@ function show(){
   $('desc').textContent=s.date+'  ·  '+s.sha.slice(0,10)+'  ·  '+s.files+' 个文件，'+s.classes+' 个类';
   put('stats',['loc','functions','cc','issues','density'].map(k=>{
     const diff=s[k]-a[k];
-    return '<div><small>'+metrics[k]+'</small><b>'+fmt(s[k],3)+'</b><em>'+(s[k]==null||a[k]==null?'无可比值':'较首版 '+(diff>0?'+':'')+fmt(diff,3))+'</em></div>';
+    return '<div><small>'+metrics[k]+'</small><b>'+fmt(s[k],3)+'</b><em>'+(s[k]==null||a[k]==null?'无可比值':'较样本首版 '+(diff>0?'+':'')+fmt(diff,3))+'</em></div>';
   }).join(''));
   trend();
   put('bars',bars(Object.entries(labels).map(([key,v])=>[v,current.issues.filter(f=>f.rule===key).length]).sort((a,b)=>b[1]-a[1])));

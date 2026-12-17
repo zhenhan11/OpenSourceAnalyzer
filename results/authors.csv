@@ -1,0 +1,151 @@
+﻿project,tag,author,commits
+Requests,v2.22.0,Kenneth Reitz,38
+Requests,v2.22.0,Nate Prewitt,24
+Requests,v2.22.0,Jon Dufresne,7
+Requests,v2.22.0,Steven M. Vascellaro,6
+Requests,v2.22.0,Sayz Lim,4
+Requests,v2.24.0,Kenneth Reitz,168
+Requests,v2.24.0,Nate Prewitt,15
+Requests,v2.24.0,Dull Bananas,6
+Requests,v2.24.0,☿ Kenneth Reitz,5
+Requests,v2.24.0,Hugo,4
+Requests,v2.25.1,Nate Prewitt,18
+Requests,v2.25.1,Seth Michael Larson,8
+Requests,v2.25.1,Sylvain MARIE,4
+Requests,v2.25.1,Hugo van Kemenade,2
+Requests,v2.25.1,Ian Stapleton Cordasco,2
+Requests,v2.26.0,Nate Prewitt,8
+Requests,v2.26.0,Seth Michael Larson,5
+Requests,v2.26.0,Sylvain MARIE,4
+Requests,v2.26.0,Christian Clauss,3
+Requests,v2.26.0,Ben Bodenmiller,2
+Requests,v2.28.2,Nate Prewitt,17
+Requests,v2.28.2,Ashish Kurmi,1
+Requests,v2.28.2,Bruno Alla,1
+Requests,v2.28.2,ch-iv,1
+Requests,v2.28.2,Olivia Crain,1
+Requests,v2.31.0,Nate Prewitt,14
+Requests,v2.31.0,Thomas Grainger,5
+Requests,v2.31.0,Quentin Pradet,2
+Requests,v2.31.0,Syed Saifullah,1
+Requests,v2.31.0,Levi,1
+Requests,v2.32.3,Nate Prewitt,23
+Requests,v2.32.3,dependabot[bot],15
+Requests,v2.32.3,Ian Stapleton Cordasco,10
+Requests,v2.32.3,Elliot Ford,7
+Requests,v2.32.3,Mike Fiedler,5
+Requests,v2.32.5,dependabot[bot],11
+Requests,v2.32.5,Nate Prewitt,7
+Requests,v2.32.5,Thomas Grainger,5
+Requests,v2.32.5,Ian Stapleton Cordasco,4
+Requests,v2.32.5,anupam-arista,3
+Requests,v2.33.1,Nate Prewitt,25
+Requests,v2.33.1,dependabot[bot],20
+Requests,v2.33.1,Ian Stapleton Cordasco,4
+Requests,v2.33.1,Robin,2
+Requests,v2.33.1,Frank Dana,1
+Requests,v2.34.2,Nate Prewitt,51
+Requests,v2.34.2,dependabot[bot],22
+Requests,v2.34.2,Ian Stapleton Cordasco,4
+Requests,v2.34.2,Dimitri Papadopoulos Orfanos,2
+Requests,v2.34.2,Kaeun Kim,1
+Flask,1.0.4,David Lord,30
+Flask,1.0.4,garenchan,4
+Flask,1.0.4,Grey Li,3
+Flask,1.0.4,xtreak,2
+Flask,1.0.4,ThiefMaster,1
+Flask,1.1.2,David Lord,51
+Flask,1.1.2,Matt Cooper,9
+Flask,1.1.2,Daniel Pope,6
+Flask,1.1.2,Grey Li,4
+Flask,1.1.2,Armin Ronacher,4
+Flask,2.0.0,David Lord,68
+Flask,2.0.0,dependabot-preview[bot],51
+Flask,2.0.0,Grey Li,17
+Flask,2.0.0,pgjones,16
+Flask,2.0.0,pre-commit-ci[bot],12
+Flask,2.0.3,David Lord,83
+Flask,2.0.3,pgjones,24
+Flask,2.0.3,Grey Li,18
+Flask,2.0.3,pre-commit-ci[bot],9
+Flask,2.0.3,Frank Yu,7
+Flask,2.1.3,David Lord,103
+Flask,2.1.3,dependabot[bot],10
+Flask,2.1.3,pre-commit-ci[bot],5
+Flask,2.1.3,Yourun-Proger,3
+Flask,2.1.3,hankhank10,2
+Flask,2.2.3,David Lord,120
+Flask,2.2.3,pre-commit-ci[bot],10
+Flask,2.2.3,Maxim G. Ivanov,5
+Flask,2.2.3,pgjones,5
+Flask,2.2.3,Grey Li,3
+Flask,2.3.3,David Lord,95
+Flask,2.3.3,pre-commit-ci[bot],11
+Flask,2.3.3,dependabot[bot],8
+Flask,2.3.3,Maxim G. Ivanov,5
+Flask,2.3.3,pgjones,3
+Flask,3.0.3,David Lord,89
+Flask,3.0.3,pgjones,15
+Flask,3.0.3,dependabot[bot],15
+Flask,3.0.3,pre-commit-ci[bot],3
+Flask,3.0.3,Tony Huang,1
+Flask,3.1.0,David Lord,69
+Flask,3.1.0,dependabot[bot],15
+Flask,3.1.0,pre-commit-ci[bot],8
+Flask,3.1.0,pgjones,2
+Flask,3.1.0,David,1
+Flask,3.1.3,David Lord,35
+Flask,3.1.3,Markus Heidelberg,2
+Flask,3.1.3,Christian Clauss,1
+Flask,3.1.3,ADITYA SAH,1
+Flask,3.1.3,subhajitsaha01,1
+Click,7.0,David Lord,16
+Click,7.0,Nicholas Wiles,12
+Click,7.0,Stephen Rosen,11
+Click,7.0,Armin Ronacher,10
+Click,7.0,jacrotts,9
+Click,7.1.2,David Lord,37
+Click,7.1.2,Kyle Altendorf,3
+Click,7.1.2,Giel van Schijndel,2
+Click,7.1.2,Jimmy Zeng,2
+Click,7.1.2,John T. Wodder II,2
+Click,8.0.0,David Lord,75
+Click,8.0.0,dependabot-preview[bot],55
+Click,8.0.0,pre-commit-ci[bot],8
+Click,8.0.0,Saif807380,7
+Click,8.0.0,Amy,6
+Click,8.0.4,David Lord,74
+Click,8.0.4,pre-commit-ci[bot],7
+Click,8.0.4,Saif807380,7
+Click,8.0.4,dependabot-preview[bot],6
+Click,8.0.4,chima,3
+Click,8.1.3,David Lord,84
+Click,8.1.3,dependabot[bot],15
+Click,8.1.3,Gianluca Gippetto,5
+Click,8.1.3,pre-commit-ci[bot],5
+Click,8.1.3,cAtaman,4
+Click,8.1.7,David Lord,25
+Click,8.1.7,pre-commit-ci[bot],8
+Click,8.1.7,Martijn Pieters,4
+Click,8.1.7,Peter Dragun,2
+Click,8.1.7,Gianluca Gippetto,2
+Click,8.1.8,David Lord,16
+Click,8.1.8,Taylor Payne,6
+Click,8.1.8,unknown,5
+Click,8.1.8,Kevin Deldycke,3
+Click,8.1.8,Edward G,3
+Click,8.2.1,Edward G,29
+Click,8.2.1,David Lord,23
+Click,8.2.1,Kevin Deldycke,16
+Click,8.2.1,Andreas Backx,9
+Click,8.2.1,unknown,9
+Click,8.3.1,Kevin Deldycke,58
+Click,8.3.1,Edward G,47
+Click,8.3.1,denuoweb,33
+Click,8.3.1,David Lord,17
+Click,8.3.1,Edward Girling,10
+Click,8.5.1,Kevin Deldycke,119
+Click,8.5.1,Edward G,22
+Click,8.5.1,David Lord,11
+Click,8.5.1,jorenham,10
+Click,8.5.1,Andreas Backx,8
