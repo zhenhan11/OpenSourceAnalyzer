@@ -1,6 +1,10 @@
 # Python 开源软件代码质量度量与演化分析
 
-解压后双击 **results/index.html** 查看交互看板。页面不依赖服务器或外部字体，只有点击 GitHub 源码链接时需要网络。报告草稿见 report.pdf。项目提供 3 个开源仓库的 30 个标签快照，数据来自真实 Git 对象，未执行被分析项目。
+开源软件基础 · 个人课程项目 · [zhenhan11](https://github.com/zhenhan11)
+
+[阅读报告](report.pdf) · [实验数据](results/versions.csv) · [分析程序](analyze.py)
+
+下载源码并解压后双击 **results/index.html** 查看交互看板。页面不依赖服务器或外部字体，只有点击 GitHub 源码链接时需要网络。项目提供 3 个开源仓库的 30 个标签快照，数据来自真实 Git 对象，未执行被分析项目。
 
 ## 三分钟演示
 
@@ -45,7 +49,7 @@ python analyze.py --config sample.json --out sample-results
 |validate.py|可选的 SciPy 复算和扣除文档字符串后的阈值实验|
 |report.md、build_report.py|可编辑报告正文、表格和图形排版脚本|
 
-复算额外实验时，在装有 SciPy 的独立 Python 环境运行 python validate.py。该脚本读取基准结果及 Git 对象。重建报告使用 python build_report.py，浏览器打开 report.html，按 A4、100% 比例、无边距、启用背景图形并禁用浏览器页眉页脚打印为 PDF。正文、结论及部分表格按原始 30 版本实验撰写，修改数据或阈值后需复核并更新文字、图轴和分页。report.md 使用单独一行的 --- 分页，@cc、@density 和 @versions 分别插入两张图与附录。组员资料、实际协作记录和课程仓库地址尚待填写。
+复算额外实验时，在装有 SciPy 的独立 Python 环境运行 python validate.py。该脚本读取基准结果及 Git 对象。重建报告使用 python build_report.py，浏览器打开 report.html，按 A4、100% 比例、无边距、启用背景图形并禁用浏览器页眉页脚打印为 PDF。正文、结论及部分表格按原始 30 版本实验撰写，修改数据或阈值后需复核并更新文字、图轴和分页。report.md 使用单独一行的 --- 分页，@cc、@density 和 @versions 分别插入两张图与附录。
 
 ## 数据口径
 
@@ -53,7 +57,7 @@ python analyze.py --config sample.json --out sample-results
 - files.csv、functions.csv、issues.csv 每行分别对应一个文件、函数或规则命中。通过 project、tag、path 和 line 定位。具体规则见 metrics.py 的 LIMITS 和报告第 3 章。变更阈值后重新采集，不要只刷新页面。
 - months.csv 是仓库月度非合并提交次数，首末月份可能不完整。authors.csv 按 Git 作者名汇总每个窗口前五，可能有同名或别名。没有采集作者邮件。added 和 deleted 仅统计核心包。排除 Git 检测到的纯移动，无法完整关联任意改名或跨模块拆分。
 - study.sqlite 对应同名表，data.json 保留嵌套结果。每个文件的平均复杂度先取四位小数，再计算秩。单一取值或没有有效函数时留空。CSV 使用 UTF-8 BOM，部分特殊起始字符会加单引号以便用表格软件打开。
-- 仓库缓存、个人配置和 Git 历史不包含在源码压缩包内。源码和报告草稿由 Codex 辅助生成。请以组员实际完成的复核、修改、实验和提交说明贡献，遵循课程的工具使用要求。
+- 仓库缓存、个人配置和 Git 历史不包含在源码压缩包内。本项目为个人作业。Codex 辅助完成了程序编写、数据处理、测试和报告起草。
 
 ## 数据来源
 

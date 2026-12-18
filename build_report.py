@@ -81,7 +81,7 @@ def block(text):
     for mark,style in [("副标题 ","sub"),("表注 ","note"),("图注 ","note"),("流程 ","flow")]:
         if text.startswith(mark):
             return f'<p class="{style}">{escape(text[len(mark):])}</p>'
-    style = "meta" if text.startswith(("组员 ","关键词 ")) else ""
+    style = "meta" if text.startswith(("个人作业","关键词 ")) else ""
     return f'<p class="{style}">{escape(text)}</p>'
 
 
